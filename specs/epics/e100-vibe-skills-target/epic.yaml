@@ -37,7 +37,7 @@ stories:
   verify: bash scripts/test-vibe-adapter.sh && bash scripts/sync-skills.sh && test -f .vibe/skills/plan-work/SKILL.md && bash scripts/test-adapters.sh && bash scripts/test-adapter-render.sh
 - id: e100s02
   title: bigpowers setup installs Vibe skills to ~/.vibe/skills
-  status: backlog
+  status: done
   bcps: 3
   bcp_13d: none — planning estimate
   risk: P1

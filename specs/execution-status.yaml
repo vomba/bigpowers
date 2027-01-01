@@ -42,7 +42,7 @@ development_status:
   e10: done
   e100: in_progress
   e100s01: done
-  e100s02: backlog
+  e100s02: done
   e100s03: backlog
   e10s01: done
   e10s02: done
@@ -1203,13 +1203,13 @@ stories:
     tasks_failing: 0
     risk_max: P1
   e100s02:
-    status: backlog
+    status: done
     title: bigpowers setup installs Vibe skills to ~/.vibe/skills
     bcps: 3
     epic: e100
     tasks_total: 4
-    tasks_passing: 0
-    tasks_failing: 4
+    tasks_passing: 4
+    tasks_failing: 0
     risk_max: P1
   e100s03:
     status: backlog

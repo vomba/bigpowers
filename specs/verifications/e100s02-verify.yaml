@@ -1,0 +1,10 @@
+story_id: e100s02
+epic_id: e100
+verified_at: '2027-01-01T23:55:00Z'
+risk: P1
+mode: capsule
+note: stdout holds the last lines.
+terminal_verdict:
+  command: bash scripts/validate-distribution-targets.sh && bash scripts/install.sh --dry-run | grep -q vibe && grep -q "'vibe'" scripts/lib/setup-catalogue.js
+  exit_code: 0
+  stdout: "validate-distribution-targets: OK (18 hosts, one owner and one path each)\nbigpowers install host: vibe\nMistral Vibe → /Users/vomba/.vibe/skills/\n  [dry-run] ln -sfn .../.vibe/skills/align-grid/ /Users/vomba/.vibe/skills/align-grid\nvibe in SUPPORTED_IDS\ntest-install-hub: 94 passed, 0 failed\ntest-install-helpers: ALL PASS"
