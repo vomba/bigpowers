@@ -17,7 +17,7 @@ source: Owner direction 2027-01-01 — proper integration of bigpowers with Mist
 stories:
 - id: e100s01
   title: Vibe adapter renders Vibe-native SKILL.md and the registry row activates it
-  status: backlog
+  status: done
   bcps: 3
   bcp_13d: none — planning estimate
   risk: P1

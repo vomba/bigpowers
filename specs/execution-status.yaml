@@ -41,7 +41,7 @@ development_status:
   e09s06: done
   e10: done
   e100: in_progress
-  e100s01: backlog
+  e100s01: done
   e100s02: backlog
   e100s03: backlog
   e10s01: done
@@ -555,6 +555,7 @@ epics:
   e100:
     status: in_progress
     title: 'Vibe Skills Target — Mistral Vibe as a First-Class Host'
+    wsjf: 7.0
     total_bcps: 8
   e11:
     status: done
@@ -1193,13 +1194,13 @@ stories:
     tasks_passing: 0
     tasks_failing: 0
   e100s01:
-    status: backlog
+    status: done
     title: 'Vibe adapter renders Vibe-native SKILL.md and the registry row activates it'
     bcps: 3
     epic: e100
     tasks_total: 4
-    tasks_passing: 0
-    tasks_failing: 4
+    tasks_passing: 4
+    tasks_failing: 0
     risk_max: P1
   e100s02:
     status: backlog
