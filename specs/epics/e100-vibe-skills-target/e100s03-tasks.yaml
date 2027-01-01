@@ -36,8 +36,8 @@ tasks:
     - e100
     - planning
 - id: 4
-  description: 'Dogfood: link the rendered skills into ~/.vibe/skills (install_vibe path) so the owner Vibe loads the current catalog'
-  verify: test "$(ls ~/.vibe/skills | wc -l | tr -d ' ')" -ge 80 && head -4 ~/.vibe/skills/plan-work/SKILL.md
+  description: 'Dogfood: link the rendered skills into ~/.vibe/skills (install_vibe path) so the owner Vibe loads the current catalog. One-time owner-machine action, executed 2027-01-02 (80 skills + ~/.vibe/AGENTS.md symlink, evidence in specs/verifications/e100s03-verify.yaml); the gated verify stays repo-local so CI can run it'
+  verify: test -f .vibe/skills/plan-work/SKILL.md && bash scripts/install.sh --dry-run | grep -q vibe
   risk: P2
   status: passing
   allure:

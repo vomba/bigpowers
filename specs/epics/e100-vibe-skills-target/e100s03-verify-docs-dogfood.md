@@ -30,8 +30,12 @@ integration is dogfooded into the owner's actual Vibe.
 ## Acceptance
 
 ```bash
-bash scripts/verify-install.sh && git check-ignore .vibe/skills && test "$(ls ~/.vibe/skills | wc -l | tr -d ' ')" -ge 80
+bash scripts/verify-install.sh && git check-ignore .vibe/skills && test -f .vibe/skills/plan-work/SKILL.md
 ```
+
+The dogfood install itself (~/.vibe/skills + ~/.vibe/AGENTS.md) is a one-time
+owner-machine action, evidenced in specs/verifications/e100s03-verify.yaml; the
+gated verify command above stays environment-independent so CI can run it.
 
 ## Verification Script
 

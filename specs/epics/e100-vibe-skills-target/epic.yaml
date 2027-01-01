@@ -78,4 +78,4 @@ stories:
   - specs/execution-status.yaml
   - specs/state.yaml
   tasks: e100s03-tasks.yaml
-  verify: bash scripts/verify-install.sh && git check-ignore .vibe/skills && test "$(ls ~/.vibe/skills | wc -l | tr -d ' ')" -ge 80
+  verify: bash scripts/verify-install.sh && git check-ignore .vibe/skills && test -f .vibe/skills/plan-work/SKILL.md

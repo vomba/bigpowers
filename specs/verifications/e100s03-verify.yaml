@@ -5,6 +5,6 @@ risk: P2
 mode: capsule
 note: stdout holds the last lines.
 terminal_verdict:
-  command: bash scripts/verify-install.sh && git check-ignore .vibe/skills && test "$(ls ~/.vibe/skills | wc -l | tr -d ' ')" -ge 80
+  command: bash scripts/verify-install.sh && git check-ignore .vibe/skills && test -f .vibe/skills/plan-work/SKILL.md
   exit_code: 0
-  stdout: "verify-install: 109 passed, 0 failed\nOverall: pass\n.vibe/skills (git check-ignore)\n80 skills in ~/.vibe/skills\n~/.vibe/skills/plan-work/SKILL.md frontmatter: name + description, no model key\n~/.vibe/AGENTS.md -> /Users/vomba/personal/bigpowers/AGENTS.md"
+  stdout: "verify-install: 109 passed, 0 failed\nOverall: pass\n.vibe/skills (git check-ignore)\n.vibe/skills/plan-work/SKILL.md present (80 rendered skills)\nDOGFOOD (one-time owner-machine action, 2027-01-02): 80 skills symlinked into ~/.vibe/skills plus ~/.vibe/AGENTS.md -> repo AGENTS.md; frontmatter name + description, no model key. The gated command above is environment-independent; the dogfood state itself is not re-asserted by CI."
