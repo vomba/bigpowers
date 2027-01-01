@@ -4,7 +4,7 @@ wsjf: 7.0
 bcps: 8
 capsule_dir: epics/e100-vibe-skills-target
 mode: capsule
-status: in_progress
+status: done
 source: Owner direction 2027-01-01 — proper integration of bigpowers with Mistral Vibe;
   skills-target shape, full spec-driven process. scripts/targets.yaml has carried a vibe
   row (tier optional, skill null, context-only symlink) since e37s13; this epic gives it
@@ -59,7 +59,7 @@ stories:
   verify: bash scripts/validate-distribution-targets.sh && bash scripts/install.sh --dry-run | grep -q vibe && grep -q "'vibe'" scripts/lib/setup-catalogue.js
 - id: e100s03
   title: verify-install covers vibe, rendered output is ignored, docs and dogfood
-  status: backlog
+  status: done
   bcps: 2
   bcp_13d: none — planning estimate
   risk: P2

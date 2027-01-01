@@ -40,10 +40,10 @@ development_status:
   e09s05: done
   e09s06: done
   e10: done
-  e100: in_progress
+  e100: done
   e100s01: done
   e100s02: done
-  e100s03: backlog
+  e100s03: done
   e10s01: done
   e10s02: done
   e11: done
@@ -553,7 +553,7 @@ epics:
     title: Stack Profiles
     total_bcps: 2
   e100:
-    status: in_progress
+    status: done
     title: 'Vibe Skills Target — Mistral Vibe as a First-Class Host'
     wsjf: 7.0
     total_bcps: 8
@@ -1212,13 +1212,13 @@ stories:
     tasks_failing: 0
     risk_max: P1
   e100s03:
-    status: backlog
+    status: done
     title: 'verify-install covers vibe, rendered output is ignored, docs and dogfood'
     bcps: 2
     epic: e100
     tasks_total: 4
-    tasks_passing: 0
-    tasks_failing: 4
+    tasks_passing: 4
+    tasks_failing: 0
     risk_max: P2
   e10s01:
     status: done

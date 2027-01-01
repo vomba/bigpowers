@@ -1,17 +1,17 @@
-active_flow: e100
-active_epic: e100
-active_story: e100s01
+active_flow: null
+active_epic: null
+active_story: null
 bug_id: null
 bug_cycle: null
 handoff:
-  next_skill: develop-tdd
+  next_skill: verify-work
   context: >-
-    e100 Vibe skills target in flight on branch feat/vibe-skills-target. Capsule planned
-    (plan-consistency-check PASS, G-12 consistent). e100s01 (vibe adapter render_skill +
-    targets.yaml row + contract) is the active story; e100s02 (distribution + installer
-    wiring) and e100s03 (verify-install + gitignore + registration + dogfood) follow.
-    Renumbered from e99 (fixture story-id collision in scripts/test-trace-ignored-paths.sh).
-  epic: e100
+    e100 Vibe skills target implemented on branch feat/vibe-skills-target: all three
+    stories done (adapter+registry e100s01, distribution+installer e100s02,
+    verify-install+gitignore+dogfood e100s03). Dogfooded: 80 skills linked into
+    ~/.vibe/skills plus ~/.vibe/AGENTS.md context symlink. Next: full gates on the
+    branch, then PR. Renumbered from e99 (fixture story-id collision).
+  epic: null
 epic_cycle:
   step: 0
   story_bcps: 0
@@ -103,7 +103,7 @@ decisions:
       task checks; ADR verify paths fixed to the NNNN-slug.md form.
 metrics:
   story_start: '2027-01-01T23:18:45Z'
-  story_end: null
+  story_end: '2027-01-02T00:30:00Z'
   skill_timings:
     survey-context:
       calls: 0

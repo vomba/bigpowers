@@ -197,7 +197,7 @@ epics:
     bcps: 8
     capsule_dir: epics/e100-vibe-skills-target
     mode: capsule
-    status: in_progress
+    status: done
     source: Owner direction 2027-01-01 (renumbered from e99, fixture story-id collision)
   - id: e95
     title: 'Fix What Survives the Cut'
