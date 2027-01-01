@@ -1278,3 +1278,12 @@ bugs:
     title: "The record-merge workflow fails at startup"
     file: bugs/BUG-2026-12-29-record-merge-blocked-trigger.md
     risk_level: "high"
+  - id: BUG-2027-01-01-upstream-compliance-heuristics
+    status: open
+    severity: low
+    scope: compliance self-audit (upstream main)
+    title: "Five upstream audit heuristics fail on main, pinning compliance at the 94% threshold"
+    file: bugs/BUG-2027-01-01-upstream-compliance-heuristics.md
+    approach: "Log only — owner decision 2027-01-01 (fix-or-log 'log' branch); the offending code is upstream's, fixing it here would diverge the fork"
+    risk_level: "low"
+    commit_message: "docs(bugs): log five upstream compliance heuristic failures on main"
