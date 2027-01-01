@@ -1,0 +1,48 @@
+story_id: e100s02
+title: bigpowers setup installs Vibe skills to ~/.vibe/skills
+status: failing
+bcps: 3
+depends_on:
+- e100s01
+spec: e100s02-setup-installs-vibe-skills.md
+tasks:
+- id: 1
+  description: 'install_vibe/uninstall_vibe in scripts/lib/install-targets-b.sh (mimo pattern: VIBE_SKILLS_DIR="$HOME/.vibe/skills", VIBE_RENDERED="$REPO_ROOT/.vibe/skills", context symlink ~/.vibe/AGENTS.md, unlink_if_managed on uninstall)'
+  verify: bash -n scripts/lib/install-targets-b.sh && grep -q 'install_vibe()' scripts/lib/install-targets-b.sh && grep -q 'uninstall_vibe()' scripts/lib/install-targets-b.sh
+  risk: P1
+  status: failing
+  allure:
+    severity: high
+    categories:
+    - e100
+    - installer
+- id: 2
+  description: "Three case 'vibe' blocks in scripts/lib/install-helpers.js (global install, project-local install, uninstall) mirroring the mimo cases"
+  verify: test "$(grep -c "case 'vibe'" scripts/lib/install-helpers.js)" -eq 3 && node -e "require('./scripts/lib/install-helpers.js')"
+  risk: P1
+  status: failing
+  allure:
+    severity: high
+    categories:
+    - e100
+    - installer
+- id: 3
+  description: "setup-catalogue.js TOOLS entry with id vibe, name Mistral Vibe, globalPath ~/.vibe, localPath .vibe"
+  verify: grep -q "'vibe'" scripts/lib/setup-catalogue.js && node -e "const m=require('./scripts/lib/setup-catalogue.js'); const c=m.setupCatalogue(process.cwd()); if(!c.SUPPORTED_IDS.has('vibe')) process.exit(1); console.log('vibe in SUPPORTED_IDS')"
+  risk: P2
+  status: failing
+  allure:
+    severity: normal
+    categories:
+    - e100
+    - setup
+- id: 4
+  description: 'distribution-targets.yaml host row (id vibe, owner install, path .vibe/skills, mode skill-links) + Vibe line in the install.sh header comment'
+  verify: bash scripts/validate-distribution-targets.sh && bash scripts/install.sh --dry-run | grep -q vibe && grep -q 'Vibe' scripts/install.sh
+  risk: P1
+  status: failing
+  allure:
+    severity: high
+    categories:
+    - e100
+    - distribution

@@ -40,6 +40,10 @@ development_status:
   e09s05: done
   e09s06: done
   e10: done
+  e100: in_progress
+  e100s01: backlog
+  e100s02: backlog
+  e100s03: backlog
   e10s01: done
   e10s02: done
   e11: done
@@ -548,6 +552,10 @@ epics:
     status: done
     title: Stack Profiles
     total_bcps: 2
+  e100:
+    status: in_progress
+    title: 'Vibe Skills Target — Mistral Vibe as a First-Class Host'
+    total_bcps: 8
   e11:
     status: done
     title: Sustain Cleanup
@@ -1184,6 +1192,33 @@ stories:
     tasks_total: 0
     tasks_passing: 0
     tasks_failing: 0
+  e100s01:
+    status: backlog
+    title: 'Vibe adapter renders Vibe-native SKILL.md and the registry row activates it'
+    bcps: 3
+    epic: e100
+    tasks_total: 4
+    tasks_passing: 0
+    tasks_failing: 4
+    risk_max: P1
+  e100s02:
+    status: backlog
+    title: bigpowers setup installs Vibe skills to ~/.vibe/skills
+    bcps: 3
+    epic: e100
+    tasks_total: 4
+    tasks_passing: 0
+    tasks_failing: 4
+    risk_max: P1
+  e100s03:
+    status: backlog
+    title: 'verify-install covers vibe, rendered output is ignored, docs and dogfood'
+    bcps: 2
+    epic: e100
+    tasks_total: 4
+    tasks_passing: 0
+    tasks_failing: 4
+    risk_max: P2
   e10s01:
     status: done
     title: 'profiles/swift.md, typescript-vue.md, node-service.md'
@@ -4292,7 +4327,7 @@ stories:
     tasks_failing: 0
     risk_max: P2
   e96s01:
-    status: in-progress
+    status: 'in-progress'
     title: 'Story commits carry the Story: trailer without anyone typing it'
     bcps: 5
     epic: e96
@@ -4301,7 +4336,7 @@ stories:
     tasks_failing: 0
     risk_max: P1
   e96s02:
-    status: in-progress
+    status: 'in-progress'
     title: Lead time and rework are recorded at merge from git and the PR
     bcps: 5
     epic: e96
@@ -4310,7 +4345,7 @@ stories:
     tasks_failing: 0
     risk_max: P1
   e96s03:
-    status: in-progress
+    status: 'in-progress'
     title: Cost and tokens per story and per skill come from Claude Code telemetry
     bcps: 5
     epic: e96
@@ -4319,7 +4354,7 @@ stories:
     tasks_failing: 0
     risk_max: P1
   e96s04:
-    status: in-progress
+    status: 'in-progress'
     title: Gate failures before green are recorded from CI
     bcps: 3
     epic: e96
@@ -4328,7 +4363,7 @@ stories:
     tasks_failing: 0
     risk_max: P2
   e96s05:
-    status: in-progress
+    status: 'in-progress'
     title: Receipts leave out backfilled rows
     bcps: 2
     epic: e96
