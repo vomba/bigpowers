@@ -1,0 +1,47 @@
+story_id: e100s03
+title: verify-install covers vibe, rendered output is ignored, docs and dogfood
+status: passing
+bcps: 2
+depends_on:
+- e100s02
+spec: e100s03-verify-docs-dogfood.md
+tasks:
+- id: 1
+  description: 'Vibe block in scripts/verify-install.sh mirroring the mimo block (install_vibe/uninstall_vibe present, VIBE_SKILLS_DIR targets ~/.vibe/skills, setup_supports vibe, install-helpers case)'
+  verify: bash scripts/verify-install.sh
+  risk: P2
+  status: passing
+  allure:
+    severity: normal
+    categories:
+    - e100
+    - verify
+- id: 2
+  description: '.vibe/skills/ entry in .gitignore (near the .mimocode/.zcode entries) and Vibe line in the install.sh header — header line lands with e100s02 task 4; here only the gitignore entry'
+  verify: git check-ignore .vibe/skills && grep -q '.vibe/skills' .gitignore
+  risk: P3
+  status: passing
+  allure:
+    severity: minor
+    categories:
+    - e100
+- id: 3
+  description: 'Epic registration: release-plan.yaml epics entry (status in_progress) + build_order note, execution-status.yaml seeded via scripts/sync-status-from-epics.sh, state.yaml active_epic/handoff/decisions'
+  verify: bash scripts/validate-specs-yaml.sh && bash scripts/golden-g12-status-consistency.sh
+  risk: P2
+  status: passing
+  allure:
+    severity: normal
+    categories:
+    - e100
+    - planning
+- id: 4
+  description: 'Dogfood: link the rendered skills into ~/.vibe/skills (install_vibe path) so the owner Vibe loads the current catalog. One-time owner-machine action, executed 2027-01-02 (80 skills + ~/.vibe/AGENTS.md symlink, evidence in specs/verifications/e100s03-verify.yaml); the gated verify stays repo-local so CI can run it'
+  verify: test -f .vibe/skills/plan-work/SKILL.md && bash scripts/install.sh --dry-run | grep -q vibe
+  risk: P2
+  status: passing
+  allure:
+    severity: normal
+    categories:
+    - e100
+    - dogfood

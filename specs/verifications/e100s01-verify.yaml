@@ -1,0 +1,10 @@
+story_id: e100s01
+epic_id: e100
+verified_at: '2027-01-01T23:40:00Z'
+risk: P1
+mode: capsule
+note: stdout holds the last lines.
+terminal_verdict:
+  command: bash scripts/test-vibe-adapter.sh && bash scripts/sync-skills.sh && test -f .vibe/skills/plan-work/SKILL.md && bash scripts/test-adapters.sh && bash scripts/test-adapter-render.sh
+  exit_code: 0
+  stdout: "  PASS vibe adapter rendered align-grid/SKILL.md\n  PASS frontmatter name matches the Vibe regex\n  PASS frontmatter carries a description\n  PASS frontmatter emits no model key\n  PASS frontmatter name is align-grid\n5 passed, 0 failed\nsync-skills: 80 skills rendered to .vibe/skills\ntest-adapters: 112 passed, 0 failed\ntest-adapter-render: 66 passed, 0 failed\ntest-target-contracts: 24 passed, 0 failed"

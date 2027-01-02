@@ -4,18 +4,25 @@ active_story: null
 bug_id: null
 bug_cycle: null
 handoff:
-  next_skill: plan-work
+  next_skill: verify-work
   context: >-
-    Roadmap order approved by the owner on 2026-12-23: e95 (fix what survives the cut), e96
-    (collect delivery data), e56 with e91, e97 (Claude Code plugin), e49, e98 (prove and cheapen),
-    then e87s03, e88s02 and GH #167. e95 is done (PRs 296, 299 and 306). See build_order_notes in
-    release-plan.yaml.
+    e100 Vibe skills target implemented on branch feat/vibe-skills-target: all three
+    stories done (adapter+registry e100s01, distribution+installer e100s02,
+    verify-install+gitignore+dogfood e100s03). Dogfooded: 80 skills linked into
+    ~/.vibe/skills plus ~/.vibe/AGENTS.md context symlink. Next: full gates on the
+    branch, then PR. Renumbered from e99 (fixture story-id collision).
   epic: null
 epic_cycle:
   step: 0
   story_bcps: 0
   audit_result: null
 decisions:
+  - gate: e100-kickoff-2027-01-01
+    reason: >-
+      Preflight green on main @ 15c8d7de (compliance 94% PASS thin margin, golden suite
+      99/99, sync clean, trace --strict exit 0). e100 capsule planned on branch
+      feat/vibe-skills-target; plan-consistency-check PASS. Renumbered from e99 —
+      e99s01-e99s05 are fixture story ids in scripts/test-trace-ignored-paths.sh.
   - gate: roadmap-review-2026-12-23
     reason: >-
       Owner approved: fix before the cut, collect data before the cut, dashboards and process metrics
@@ -95,8 +102,8 @@ decisions:
       before any work tightened; 22 story verifies that called run-story-verify.sh replaced by their
       task checks; ADR verify paths fixed to the NNNN-slug.md form.
 metrics:
-  story_start: null
-  story_end: null
+  story_start: '2027-01-01T23:18:45Z'
+  story_end: '2027-01-02T00:30:00Z'
   skill_timings:
     survey-context:
       calls: 0

@@ -1,0 +1,46 @@
+story_id: e100s01
+title: Vibe adapter renders Vibe-native SKILL.md and the registry row activates it
+status: passing
+bcps: 3
+depends_on: []
+spec: e100s01-vibe-adapter-renders-native-skill.md
+tasks:
+- id: 1
+  description: 'RED: scripts/test-vibe-adapter.sh renders one skill through the vibe adapter and asserts Vibe-native frontmatter (name regex, description present, no model key)'
+  verify: bash scripts/test-vibe-adapter.sh
+  risk: P1
+  status: passing
+  allure:
+    severity: high
+    categories:
+    - e100
+    - adapter
+- id: 2
+  description: 'GREEN: render_skill in scripts/adapters/vibe.sh — mkdir -p "${VIBE_SKILLS:-.vibe/skills}/$IR_NAME", frontmatter name + description (IR_DESC_ESCAPED), body, plus the stdin entrypoint block adapter-render-all.sh requires'
+  verify: bash scripts/test-vibe-adapter.sh && node scripts/lib/srp-engine.js skills/plan-work/SKILL.md --target vibe && head -4 .vibe/skills/plan-work/SKILL.md
+  risk: P1
+  status: passing
+  allure:
+    severity: high
+    categories:
+    - e100
+    - adapter
+- id: 3
+  description: 'Flip the targets.yaml vibe row (skill adapter vibe, output .vibe/skills, tier opt_in, contracts += vibe_skills_nonempty) and add assert_vibe_skills_nonempty with its run_contract case to scripts/lib/target-contracts.sh'
+  verify: bash scripts/validate-targets-yaml.sh && bash scripts/sync-skills.sh && test -f .vibe/skills/plan-work/SKILL.md && bash scripts/test-target-contracts.sh
+  risk: P1
+  status: passing
+  allure:
+    severity: high
+    categories:
+    - e100
+    - registry
+- id: 4
+  description: 'Registry-driven suites pick vibe up automatically; confirm no regressions and capsule consistency'
+  verify: bash scripts/test-adapters.sh && bash scripts/test-adapter-render.sh && bash scripts/lib/plan-consistency-check.sh specs/epics/e100-vibe-skills-target/
+  risk: P2
+  status: passing
+  allure:
+    severity: normal
+    categories:
+    - e100

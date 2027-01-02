@@ -44,8 +44,13 @@ build_order:
   - e98
   - e87
   - e88
+  - e100
 build_order_notes:
   date: '2026-12-23'
+  e100: >-
+    Owner direction 2027-01-01, outside the 2026-12-23 order: Vibe skills target
+    (Mistral Vibe as a first-class host). Renumbered from e99 — e99s01-e99s05 are
+    fixture story ids in scripts/test-trace-ignored-paths.sh and kin.
   rule: >-
     Owner-approved order. Fix what survives the cut, then collect data, then cut. WSJF stays as
     reference only. Do not fix what lives in a skill that e56 deletes.
@@ -102,6 +107,9 @@ renumbered:
     - from: e93
       to: e52
       date: '2026-12-20'
+    - from: e99
+      to: e100
+      date: '2027-01-01'
 done_epics_summary:
   count: 67
   source: >-
@@ -183,6 +191,14 @@ done_epics_summary:
     - e78
     - e79
 epics:
+  - id: e100
+    title: 'Vibe Skills Target — Mistral Vibe as a First-Class Host'
+    wsjf: 7.0
+    bcps: 8
+    capsule_dir: epics/e100-vibe-skills-target
+    mode: capsule
+    status: done
+    source: Owner direction 2027-01-01 (renumbered from e99, fixture story-id collision)
   - id: e95
     title: 'Fix What Survives the Cut'
     wsjf: 8.0

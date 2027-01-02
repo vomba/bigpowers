@@ -1,0 +1,81 @@
+id: e100
+title: Vibe Skills Target — Mistral Vibe as a First-Class Host
+wsjf: 7.0
+bcps: 8
+capsule_dir: epics/e100-vibe-skills-target
+mode: capsule
+status: done
+source: Owner direction 2027-01-01 — proper integration of bigpowers with Mistral Vibe;
+  skills-target shape, full spec-driven process. scripts/targets.yaml has carried a vibe
+  row (tier optional, skill null, context-only symlink) since e37s13; this epic gives it
+  a skill adapter and distribution ownership of ~/.vibe/skills. Renumbered from e99 —
+  e99s01-e99s05 are fixture story ids in scripts/test-trace-ignored-paths.sh and kin,
+  so the G-12 gate read them as shipped work. WSJF inputs — BV 8
+  (owner runs Vibe daily; Vibe is the Mistral flagship agent) + TC 6 (stale unmanaged
+  skill copies in ~/.agents/skills drift from the catalog) + RR 5 (one manifest-owned
+  path per host) over Job 2 (adapter pattern already exists for a dozen hosts), about 7.0.
+stories:
+- id: e100s01
+  title: Vibe adapter renders Vibe-native SKILL.md and the registry row activates it
+  status: done
+  bcps: 3
+  bcp_13d: none — planning estimate
+  risk: P1
+  delta: MODIFIED
+  depends_on: []
+  description: scripts/adapters/vibe.sh is a context-only stub (e37s13). Add render_skill
+    emitting Vibe-native frontmatter (name + description only — the Vibe skill schema has
+    no model field and ignores unknown keys), flip the targets.yaml vibe row from
+    skill null to the vibe adapter, and add the vibe_skills_nonempty contract with a
+    real assertion.
+  files:
+  - scripts/adapters/vibe.sh
+  - scripts/targets.yaml
+  - scripts/lib/target-contracts.sh
+  - scripts/test-vibe-adapter.sh
+  tasks: e100s01-tasks.yaml
+  verify: bash scripts/test-vibe-adapter.sh && bash scripts/sync-skills.sh && test -f .vibe/skills/plan-work/SKILL.md && bash scripts/test-adapters.sh && bash scripts/test-adapter-render.sh
+- id: e100s02
+  title: bigpowers setup installs Vibe skills to ~/.vibe/skills
+  status: done
+  bcps: 3
+  bcp_13d: none — planning estimate
+  risk: P1
+  delta: ADDED
+  depends_on:
+  - e100s01
+  description: Own ~/.vibe/skills as the Vibe host path (skill-links) with
+    install_vibe/uninstall_vibe, install-helpers.js cases, a setup-catalogue entry and
+    the distribution-targets.yaml host row. The Vibe discovery order makes
+    ~/.vibe/skills shadow the stale unmanaged copies in ~/.agents/skills without
+    touching them.
+  files:
+  - distribution-targets.yaml
+  - scripts/lib/install-targets-b.sh
+  - scripts/lib/install-helpers.js
+  - scripts/lib/setup-catalogue.js
+  - scripts/install.sh
+  tasks: e100s02-tasks.yaml
+  verify: bash scripts/validate-distribution-targets.sh && bash scripts/install.sh --dry-run | grep -q vibe && grep -q "'vibe'" scripts/lib/setup-catalogue.js
+- id: e100s03
+  title: verify-install covers vibe, rendered output is ignored, docs and dogfood
+  status: done
+  bcps: 2
+  bcp_13d: none — planning estimate
+  risk: P2
+  delta: ADDED
+  depends_on:
+  - e100s02
+  description: Add vibe checks to scripts/verify-install.sh, gitignore the rendered
+    .vibe/skills output, document the host in the install.sh header, register the epic
+    in release-plan.yaml / execution-status.yaml / state.yaml, and dogfood-install the
+    rendered skills into ~/.vibe/skills.
+  files:
+  - scripts/verify-install.sh
+  - .gitignore
+  - scripts/install.sh
+  - specs/release-plan.yaml
+  - specs/execution-status.yaml
+  - specs/state.yaml
+  tasks: e100s03-tasks.yaml
+  verify: bash scripts/verify-install.sh && git check-ignore .vibe/skills && test -f .vibe/skills/plan-work/SKILL.md
